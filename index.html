@@ -1032,7 +1032,7 @@ function renderQuestions() {
     ch.options.forEach((o) => opts.append(checkbox('symptom', o)));
     det.append(opts);
     questionsBox.append(det);
-    det.open = first ? i === 0 : open.has(det.id);
+    det.open = !first && open.has(det.id); // शुरू में सभी अध्याय बंद, नाम पर क्लिक करने से खुलें
 
     const chip = el('button', { type: 'button', class: 'chip' }, shortTitle(L(ch, 'title')));
     chip.addEventListener('click', () => {
