@@ -363,7 +363,7 @@ body.gated nav.tabs, body.gated main, body.gated footer { display: none; }
       <ol class="terms-list">
         <li data-i18n="term1">यह सॉफ़्टवेयर केवल पढ़ने और जानकारी के लिए है। यह किसी डॉक्टर की जगह नहीं ले सकता।</li>
         <li data-i18n="term2">किसी भी दवाई का प्रयोग करने से पहले आप किसी योग्य होम्योपैथिक डॉक्टर से परामर्श ज़रूर लेंगे।</li>
-        <li data-i18n="term3">यहाँ दिखाई गई दवाइयाँ, पोटेंसी और रोगों की जानकारी केवल समझने के लिए है। इससे रोग का निदान (डायग्नोसिस) या इलाज तय नहीं होता।</li>
+        <li data-i18n="term3">यहाँ दिखाई गई दवाइयाँ और रोगों की जानकारी केवल समझने के लिए है। इससे रोग का निदान (डायग्नोसिस) या इलाज तय नहीं होता।</li>
         <li data-i18n="term4">डॉक्टर की सलाह के बिना दवा लेने से कोई भी नुकसान होने पर उसकी पूरी ज़िम्मेदारी आपकी स्वयं की होगी। सॉफ़्टवेयर बनाने वाले इसके लिए ज़िम्मेदार नहीं होंगे।</li>
         <li data-i18n="term5">गर्भवती महिलाएँ, छोटे बच्चे, बुज़ुर्ग और पहले से किसी रोग की दवा ले रहे लोग डॉक्टर से पूछे बिना न कोई नई दवा शुरू करें, न चल रही दवा बंद करें।</li>
         <li data-i18n="term6">ख़तरे के संकेत या आपात स्थिति में आप तुरंत डॉक्टर या अस्पताल जाएँगे, या 112 / 108 पर कॉल करेंगे।</li>
@@ -622,7 +622,7 @@ const STRINGS = {
     termsIntro: 'यह सॉफ़्टवेयर खोलने से पहले कृपया नीचे लिखी सभी शर्तें ध्यान से पढ़ें:',
     term1: 'यह सॉफ़्टवेयर केवल पढ़ने और जानकारी के लिए है। यह किसी डॉक्टर की जगह नहीं ले सकता।',
     term2: 'किसी भी दवाई का प्रयोग करने से पहले आप किसी योग्य होम्योपैथिक डॉक्टर से परामर्श ज़रूर लेंगे।',
-    term3: 'यहाँ दिखाई गई दवाइयाँ, पोटेंसी और रोगों की जानकारी केवल समझने के लिए है। इससे रोग का निदान (डायग्नोसिस) या इलाज तय नहीं होता।',
+    term3: 'यहाँ दिखाई गई दवाइयाँ और रोगों की जानकारी केवल समझने के लिए है। इससे रोग का निदान (डायग्नोसिस) या इलाज तय नहीं होता।',
     term4: 'डॉक्टर की सलाह के बिना दवा लेने से कोई भी नुकसान होने पर उसकी पूरी ज़िम्मेदारी आपकी स्वयं की होगी। सॉफ़्टवेयर बनाने वाले इसके लिए ज़िम्मेदार नहीं होंगे।',
     term5: 'गर्भवती महिलाएँ, छोटे बच्चे, बुज़ुर्ग और पहले से किसी रोग की दवा ले रहे लोग डॉक्टर से पूछे बिना न कोई नई दवा शुरू करें, न चल रही दवा बंद करें।',
     term6: 'ख़तरे के संकेत या आपात स्थिति में आप तुरंत डॉक्टर या अस्पताल जाएँगे, या 112 / 108 पर कॉल करेंगे।',
@@ -676,7 +676,7 @@ const STRINGS = {
     match: (p, s) => `मिलान: ${p}% (अंक ${s})`,
     matchedHead: 'आपके मिलते-जुलते लक्षण:',
     seeMateria: '📖 मटेरिया मेडिका में पूरा विवरण देखें →',
-    resultsNotice: 'ये सुझाव लक्षणों के मिलान पर आधारित हैं। दवा शुरू करने से पहले होम्योपैथिक डॉक्टर से पोटेंसी और ख़ुराक ज़रूर पूछें। 2-3 दिन में आराम न मिले तो डॉक्टर को दिखाएँ।',
+    resultsNotice: 'ये सुझाव लक्षणों के मिलान पर आधारित हैं। दवा शुरू करने से पहले होम्योपैथिक डॉक्टर से ख़ुराक ज़रूर पूछें। 2-3 दिन में आराम न मिले तो डॉक्टर को दिखाएँ।',
     error: 'त्रुटि',
     somethingWrong: (m) => `कुछ गड़बड़ हुई: ${m}`,
     materiaFailed: 'मटेरिया मेडिका लोड नहीं हो पाई।',
@@ -689,11 +689,6 @@ const STRINGS = {
     modalities: '⚖️ घटना-बढ़ना (Modalities)',
     bySection: '🗂️ अध्याय-वार लक्षण (रिपर्टरी से)',
     gradeHelp: 'मोटे अक्षर = सबसे प्रमुख (ग्रेड 3), तिरछे = प्रमुख (ग्रेड 2), सामान्य = ग्रेड 1',
-    potencyNotice: 'पावर (पोटेंसी): 30 और 200। आम तौर पर 30 पावर नई / तेज़ तकलीफ़ में और 200 पावर पुरानी तकलीफ़ में दी जाती है। सही पावर और ख़ुराक किसी योग्य होम्योपैथिक डॉक्टर से ही तय करवाएँ।',
-    potency: 'पावर: 30, 200',
-    potencyShort: '30, 200',
-    potencyTitle: 'पावर (पोटेंसी) 30 या 200',
-    potencyGuide: '💧 पावर (पोटेंसी): हर दवा के आगे 30, 200 लिखा है। आम तौर पर 30 पावर नई / तेज़ तकलीफ़ (बुखार, सर्दी, चोट) में और 200 पावर पुरानी या बार-बार होने वाली तकलीफ़ में दी जाती है। ख़ुराक और कितनी बार लेनी है, यह डॉक्टर से पूछें।',
     catAll: 'सभी', catPlant: '🌿 पौधे', catMineral: '⛰️ खनिज/धातु/रसायन', catAnimal: '🐍 जीव-जंतु', catNosode: '🧫 नोसोड/सार्कोड', catBio: '🧂 बायोकेमिक',
     letterAll: 'सभी',
     shownCount: (n, t) => `${n} / ${t} दवाइयाँ`,
@@ -754,7 +749,6 @@ const STRINGS = {
     bioWhat: 'जर्मनी के डॉ. विल्हेल्म हाइनरिख़ शुस्लर (1873) के अनुसार शरीर के ऊतकों (tissues) में 12 ज़रूरी खनिज लवण होते हैं। इनमें से किसी की कमी या असंतुलन से बीमारी होती है, और वही लवण बहुत हल्की (पोटेंटाइज़्ड) मात्रा में देने से शरीर उसे ठीक से इस्तेमाल करने लगता है। इन्हें “टिश्यू साल्ट” या “बायोकेमिक दवाइयाँ” कहते हैं।',
     bioFacts: [
       'ये गोलियाँ (टैबलेट) के रूप में आती हैं, जिन्हें जीभ पर रखकर चूसा जाता है।',
-      'आम पावर: 6X और 12X (कुछ में 3X और 30X भी)।',
       'एक तकलीफ़ में ज़रूरत हो तो 2-3 टिश्यू साल्ट साथ भी दिए जाते हैं (बायो-कॉम्बिनेशन)।',
       'जिनको शुगर (डायबिटीज़) है, वे ध्यान रखें कि गोलियों में दूध की शक्कर (lactose) होती है।'
     ],
@@ -766,15 +760,12 @@ const STRINGS = {
     bioCharacter: '🔑 मुख्य कैरेक्टर (पहचान)',
     bioSymptoms: '📋 मुख्य लक्षण',
     bioUses: '✅ लाभ / किन तकलीफ़ों में काम आती है',
-    bioDoseHead: '💊 पावर और ख़ुराक',
-    bioDose: 'आम तौर पर 6X या 12X पावर। बड़ों को 4 गोली और बच्चों को 2 गोली, दिन में 3-4 बार, जीभ पर रखकर चूसें। तेज़ तकलीफ़ में थोड़ी-थोड़ी देर पर दी जा सकती है। सही पावर और ख़ुराक डॉक्टर से तय करवाएँ।',
-    bioPotency: 'पावर: 6X, 12X',
-    bioPotencyShort: '6X, 12X',
-    bioPotencyTitle: 'बायोकेमिक पावर 6X या 12X',
+    bioDoseHead: '💊 ख़ुराक',
+    bioDose: 'बड़ों को 4 गोली और बच्चों को 2 गोली, दिन में 3-4 बार, जीभ पर रखकर चूसें। तेज़ तकलीफ़ में थोड़ी-थोड़ी देर पर दी जा सकती है। सही ख़ुराक डॉक्टर से तय करवाएँ।',
     bioSeeMateria: '📖 होम्योपैथिक मटेरिया मेडिका में यही दवा (रिपर्टरी के सभी लक्षणों के साथ) →',
     prevBio: '← पिछली दवा', nextBio: 'अगली दवा →', backToBio: '📋 सभी बायोकेमिक दवाइयाँ',
     bioResultsHead: '🧂 सुझाई गई बायोकेमिक दवाइयाँ (टिश्यू साल्ट)',
-    bioResultsHelp: 'ऊपर की 5 होम्योपैथिक दवाइयों के अलावा, आपके लक्षणों से मिलती 12 टिश्यू साल्ट में से सबसे बेहतर। बायोकेमिक की पावर 6X, 12X होती है।',
+    bioResultsHelp: 'ऊपर की 5 होम्योपैथिक दवाइयों के अलावा, आपके लक्षणों से मिलती 12 टिश्यू साल्ट में से सबसे बेहतर।',
     bioMatch: (p, s) => `मिलान: ${p}% (अंक ${s})`,
     seeBio: '🧂 बायोकेमिक पेज पर पूरा विवरण देखें →',
     bioNotice: 'यह जानकारी समझने के लिए है। बायोकेमिक दवा भी किसी योग्य डॉक्टर की सलाह से ही लें। तकलीफ़ 2-3 दिन में कम न हो या बढ़े तो डॉक्टर को दिखाएँ।'
@@ -784,7 +775,7 @@ const STRINGS = {
     termsIntro: 'Before opening this software, please read all the terms below carefully:',
     term1: 'This software is for reading and information only. It cannot take the place of a doctor.',
     term2: 'Before using any medicine, you will consult a qualified homeopathic doctor.',
-    term3: 'The remedies, potencies and disease information shown here are only for understanding. They do not diagnose a disease or decide its treatment.',
+    term3: 'The remedies and disease information shown here are only for understanding. They do not diagnose a disease or decide its treatment.',
     term4: 'If any harm results from taking medicine without a doctor’s advice, you alone are fully responsible. The makers of this software are not responsible for it.',
     term5: 'Pregnant women, young children, elderly people and anyone already taking medicine for an illness must not start a new medicine or stop a current one without asking a doctor.',
     term6: 'In case of danger signs or an emergency, you will go to a doctor or hospital at once, or call 112 / 108.',
@@ -838,7 +829,7 @@ const STRINGS = {
     match: (p, s) => `Match: ${p}% (score ${s})`,
     matchedHead: 'Your matching symptoms:',
     seeMateria: '📖 See full details in the Materia Medica →',
-    resultsNotice: 'These suggestions are based on matching symptoms. Before starting any remedy, ask a homeopathic doctor about potency and dose. If you do not feel better in 2–3 days, see a doctor.',
+    resultsNotice: 'These suggestions are based on matching symptoms. Before starting any remedy, ask a homeopathic doctor about the dose. If you do not feel better in 2–3 days, see a doctor.',
     error: 'Error',
     somethingWrong: (m) => `Something went wrong: ${m}`,
     materiaFailed: 'Could not load the Materia Medica.',
@@ -851,11 +842,6 @@ const STRINGS = {
     modalities: '⚖️ Modalities',
     bySection: '🗂️ Symptoms by section (from the Repertory)',
     gradeHelp: 'Bold = most marked (grade 3), italic = marked (grade 2), plain = grade 1',
-    potencyNotice: 'Potency: 30 and 200. Usually 30 is given for new / acute complaints and 200 for long-standing ones. Have a qualified homeopathic doctor decide the right potency and dose.',
-    potency: 'Potency: 30, 200',
-    potencyShort: '30, 200',
-    potencyTitle: 'Potency 30 or 200',
-    potencyGuide: '💧 Potency: 30, 200 is shown next to each remedy. Usually 30 is given for new / acute complaints (fever, cold, injury) and 200 for long-standing or recurring complaints. Ask a doctor about the dose and how often to take it.',
     catAll: 'All', catPlant: '🌿 Plants', catMineral: '⛰️ Minerals/metals/chemicals', catAnimal: '🐍 Animals', catNosode: '🧫 Nosodes/sarcodes', catBio: '🧂 Biochemic',
     letterAll: 'All',
     shownCount: (n, t) => `${n} / ${t} remedies`,
@@ -916,7 +902,6 @@ const STRINGS = {
     bioWhat: 'According to the German physician Dr. Wilhelm Heinrich Schüssler (1873), the body’s tissues contain 12 essential mineral salts. A deficiency or imbalance of any of them leads to disease, and giving that same salt in a very small (potentised) dose helps the body use it properly again. These are called “tissue salts” or “biochemic remedies”.',
     bioFacts: [
       'They come as tablets that are placed on the tongue and allowed to dissolve.',
-      'Usual potencies: 6X and 12X (some also in 3X and 30X).',
       'When needed, 2–3 tissue salts are given together for one complaint (bio-combinations).',
       'People with diabetes should note that the tablets contain milk sugar (lactose).'
     ],
@@ -928,15 +913,12 @@ const STRINGS = {
     bioCharacter: '🔑 Main character (keynote)',
     bioSymptoms: '📋 Main symptoms',
     bioUses: '✅ Benefits / complaints it helps',
-    bioDoseHead: '💊 Potency and dose',
-    bioDose: 'Usually 6X or 12X. Adults 4 tablets and children 2 tablets, 3–4 times a day, dissolved on the tongue. In acute complaints it may be repeated more often. Have a doctor decide the right potency and dose.',
-    bioPotency: 'Potency: 6X, 12X',
-    bioPotencyShort: '6X, 12X',
-    bioPotencyTitle: 'Biochemic potency 6X or 12X',
+    bioDoseHead: '💊 Dose',
+    bioDose: 'Adults 4 tablets and children 2 tablets, 3–4 times a day, dissolved on the tongue. In acute complaints it may be repeated more often. Have a doctor decide the right dose.',
     bioSeeMateria: '📖 The same remedy in the homeopathic Materia Medica (with all repertory symptoms) →',
     prevBio: '← Previous remedy', nextBio: 'Next remedy →', backToBio: '📋 All biochemic remedies',
     bioResultsHead: '🧂 Suggested biochemic remedies (tissue salts)',
-    bioResultsHelp: 'Besides the 5 homeopathic remedies above, the best matches for your symptoms among the 12 tissue salts. Biochemic potency is 6X, 12X.',
+    bioResultsHelp: 'Besides the 5 homeopathic remedies above, the best matches for your symptoms among the 12 tissue salts.',
     bioMatch: (p, s) => `Match: ${p}% (score ${s})`,
     seeBio: '🧂 See full details on the Biochemic page →',
     bioNotice: 'This information is for understanding. Take biochemic remedies too only on the advice of a qualified doctor. If the complaint does not ease in 2–3 days, or gets worse, see a doctor.'
@@ -1019,18 +1001,8 @@ function route() {
 }
 window.addEventListener('hashchange', route);
 
-// दवा के आगे पावर (पोटेंसी) 30, 200
-function potencyTag(short) {
-  return el('span', { class: 'potency', title: T('potencyTitle') }, short ? T('potencyShort') : T('potency'));
-}
-
 function remedyLink(key, text, cls) {
   return el('a', { href: `#materia/${encodeURIComponent(key)}`, class: cls || 'remedy-link' }, text);
-}
-
-// बायोकेमिक दवा के आगे उसकी पावर (6X, 12X)
-function bioPotencyTag(short) {
-  return el('span', { class: 'potency', title: T('bioPotencyTitle') }, short ? T('bioPotencyShort') : T('bioPotency'));
 }
 
 function bioLink(key, text, cls) {
@@ -1168,7 +1140,6 @@ function renderResults(data, scroll) {
   }
 
   resultsBox.append(el('h2', null, T('resultsHead')));
-  resultsBox.append(el('p', { class: 'potency-guide' }, T('potencyGuide')));
   if (data.selectedCount < 3) {
     resultsBox.append(el('p', { class: 'muted' }, T('moreSymptoms')));
   }
@@ -1178,7 +1149,6 @@ function renderResults(data, scroll) {
     const head = el('div', { class: 'result-head' });
     const title = el('h3');
     title.append(el('span', { class: 'rank' }, `${i + 1}. `), document.createTextNode(L(r, 'name')));
-    title.append(' ', potencyTag());
     head.append(title, el('span', { class: 'muted' }, T('match', r.percent, r.score)));
     const bar = el('div', { class: 'bar' });
     const fill = el('span');
@@ -1202,7 +1172,7 @@ function renderResults(data, scroll) {
       const card = el('article', { class: 'card result bio-result' });
       const head = el('div', { class: 'result-head' });
       const title = el('h3');
-      title.append(el('span', { class: 'rank' }, `${i + 1}. `), document.createTextNode(L(r, 'name')), ' ', bioPotencyTag());
+      title.append(el('span', { class: 'rank' }, `${i + 1}. `), document.createTextNode(L(r, 'name')));
       head.append(title, el('span', { class: 'muted' }, T('bioMatch', r.percent, r.score)));
       const bar = el('div', { class: 'bar' });
       const fill = el('span');
@@ -1423,11 +1393,11 @@ async function openDisease(id, keepScroll) {
       if (currentDiseaseId !== d.id || !rep) return;
       const rb = rep.rubricIndex.get(d.rog);
       if (!rb) return;
-      remBox.append(el('h3', null, T('rogRemedies')), el('p', { class: 'muted small-text' }, T('rogRemediesHelp')), el('p', { class: 'potency-guide' }, T('potencyGuide')));
+      remBox.append(el('h3', null, T('rogRemedies')), el('p', { class: 'muted small-text' }, T('rogRemediesHelp')));
       const line = el('p', { class: 'rubric-remedies' });
       [...rb.remedies].sort((a, b) => b.grade - a.grade).forEach((r, i) => {
         if (i) line.append(document.createTextNode(', '));
-        line.append(remedyLink(r.key, L(rep.remedies[r.key], 'name'), `remedy-link g${r.grade}`), ' ', potencyTag(true));
+        line.append(remedyLink(r.key, L(rep.remedies[r.key], 'name'), `remedy-link g${r.grade}`));
       });
       remBox.append(line);
     });
@@ -1690,7 +1660,6 @@ async function openMateria(key, keepScroll) {
 
   const parts = [];
   const mmTitle = el('h2', { class: 'mm-title' }, L(r, 'name'));
-  mmTitle.append(' ', potencyTag());
   parts.push(mmTitle);
   const meta = el('p', { class: 'mm-meta' });
   meta.append(el('span', { class: 'abbr' }, r.abbr), document.createTextNode(` · ${L(r, 'src')}`));
@@ -1749,8 +1718,6 @@ async function openMateria(key, keepScroll) {
     });
     parts.push(ul);
   }
-
-  parts.push(el('p', { class: 'notice small-text' }, T('potencyNotice')));
 
   // पिछली / अगली दवा (सूची के क्रम में)
   const idx = materia.indexOf(r);
@@ -1917,14 +1884,14 @@ function renderSheet() {
   ranked.forEach((t, i) => {
     const tr = el('tr');
     const nameTd = el('td');
-    nameTd.append(remedyLink(t.key, L(rep.remedies[t.key], 'name')), ' ', potencyTag(true));
+    nameTd.append(remedyLink(t.key, L(rep.remedies[t.key], 'name')));
     tr.append(el('td', null, String(i + 1)), nameTd, el('td', { class: 'num' }, `${t.count}/${rubrics.length}`), el('td', { class: 'num strong' }, String(t.total)));
     t.cells.forEach((g) => tr.append(el('td', { class: `num cell g${g}` }, g ? String(g) : '·')));
     tbody.append(tr);
   });
   table.append(thead, tbody);
   wrap.append(table);
-  tableBox.append(el('h3', null, T('analysisHead')), el('p', { class: 'potency-guide' }, T('potencyGuide')), wrap, el('p', { class: 'muted small-text' }, T('analysisHelp')));
+  tableBox.append(el('h3', null, T('analysisHead')), wrap, el('p', { class: 'muted small-text' }, T('analysisHelp')));
 }
 
 document.getElementById('sheet-clear').addEventListener('click', () => {
@@ -2025,7 +1992,6 @@ async function openBio(key, keepScroll) {
 
   const parts = [];
   const title = el('h2', { class: 'mm-title' }, `${b.no}. ${L(b, 'name')}`);
-  title.append(' ', bioPotencyTag());
   parts.push(title);
   const meta = el('p', { class: 'mm-meta' });
   meta.append(el('span', { class: 'abbr' }, b.abbr), document.createTextNode(` · ${b.formula} · ${T('bioSalt')}: ${L(b, 'salt')}`));
@@ -2101,8 +2067,8 @@ const REFS = {
       head: ['📖 मटेरिया मेडिका (दवाइयों की जानकारी)', '📖 Materia medica (remedy information)'],
       items: [
         ['William Boericke', 'Pocket Manual of Homoeopathic Materia Medica', '9वाँ संस्करण, 1927', '9th edition, 1927',
-          'हर दवा का संक्षिप्त चित्र, उसके मुख्य लक्षण, घटना-बढ़ना और प्रचलित पावर।',
-          'A short picture of each remedy, its main symptoms, modalities and usual potencies.'],
+          'हर दवा का संक्षिप्त चित्र, उसके मुख्य लक्षण, और घटना-बढ़ना।',
+          'A short picture of each remedy, its main symptoms and modalities.'],
         ['James Tyler Kent', 'Lectures on Homoeopathic Materia Medica', '1904', '1904',
           'दवाइयों का मानसिक और शारीरिक स्वभाव (कैरेक्टर)।',
           'The mental and physical character of remedies.'],
@@ -2138,8 +2104,8 @@ const REFS = {
           'बायोकेमिक चिकित्सा के जनक। 12 टिश्यू साल्ट, उनके लवण और शरीर के किन ऊतकों में वे काम करते हैं।',
           'Founder of biochemic therapy. The 12 tissue salts, their salts and the body tissues they act on.'],
         ['William Boericke & Willis A. Dewey', 'The Twelve Tissue Remedies of Schüssler', '1888', '1888',
-          'हर टिश्यू साल्ट के लक्षण, उपयोग और 6X / 12X पावर।',
-          'The symptoms, uses and 6X / 12X potencies of each tissue salt.']
+          'हर टिश्यू साल्ट के लक्षण और उपयोग।',
+          'The symptoms and uses of each tissue salt.']
       ]
     },
     {
