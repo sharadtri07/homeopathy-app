@@ -317,10 +317,29 @@ main > .notice, main > .notice strong { color: var(--danger); font-weight: 700; 
 .ref-line cite { font-style: italic; }
 .ref-note { margin: 2px 0 0; color: var(--muted); }
 
+/* ---------- शर्तों वाला पहला पेज ---------- */
+.terms-gate { display: none; max-width: 760px; margin: 0 auto; padding: 8px 16px 32px; }
+body.gated .terms-gate { display: block; }
+body.gated nav.tabs, body.gated main, body.gated footer { display: none; }
+.terms-card { padding: 22px 24px; }
+.terms-card h2 { color: var(--accent); font-size: 1.35rem; }
+.terms-list { padding-left: 22px; margin: 0 0 18px; }
+.terms-list li { margin-bottom: 10px; }
+.terms-agree {
+  display: flex; gap: 10px; align-items: flex-start;
+  background: var(--accent-soft); border: 1px solid var(--accent);
+  border-radius: 10px; padding: 12px 14px; margin-bottom: 16px;
+  font-weight: 600; cursor: pointer;
+}
+.terms-agree input { width: 20px; height: 20px; margin-top: 2px; flex-shrink: 0; accent-color: var(--accent); }
+#terms-submit { width: 100%; font-size: 1.05rem; padding: 12px; }
+#terms-submit:disabled { cursor: not-allowed; }
+@media (max-width: 600px) { .terms-card { padding: 16px; } }
+
 </style>
   
 </head>
-<body>
+<body class="gated">
   <header>
     <div class="header-row">
       <h1 data-i18n="appTitle">🌿 होम्योपैथी लक्षण जाँच</h1>
@@ -335,6 +354,28 @@ main > .notice, main > .notice strong { color: var(--danger); font-weight: 700; 
       <a href="#refs" data-view="refs" data-i18n="tabRefs">📜 संदर्भ</a>
     </nav>
   </header>
+
+  <!-- 0. शर्तें: इन्हें स्वीकार करने के बाद ही सॉफ़्टवेयर खुलता है -->
+  <section id="terms-gate" class="terms-gate" aria-labelledby="terms-head">
+    <form id="terms-form" class="card terms-card">
+      <h2 id="terms-head" data-i18n="termsHead">📜 उपयोग की शर्तें</h2>
+      <p data-i18n="termsIntro">यह सॉफ़्टवेयर खोलने से पहले कृपया नीचे लिखी सभी शर्तें ध्यान से पढ़ें:</p>
+      <ol class="terms-list">
+        <li data-i18n="term1">यह सॉफ़्टवेयर केवल पढ़ने और जानकारी के लिए है। यह किसी डॉक्टर की जगह नहीं ले सकता।</li>
+        <li data-i18n="term2">किसी भी दवाई का प्रयोग करने से पहले आप किसी योग्य होम्योपैथिक डॉक्टर से परामर्श ज़रूर लेंगे।</li>
+        <li data-i18n="term3">यहाँ दिखाई गई दवाइयाँ, पोटेंसी और रोगों की जानकारी केवल समझने के लिए है। इससे रोग का निदान (डायग्नोसिस) या इलाज तय नहीं होता।</li>
+        <li data-i18n="term4">डॉक्टर की सलाह के बिना दवा लेने से कोई भी नुकसान होने पर उसकी पूरी ज़िम्मेदारी आपकी स्वयं की होगी। सॉफ़्टवेयर बनाने वाले इसके लिए ज़िम्मेदार नहीं होंगे।</li>
+        <li data-i18n="term5">गर्भवती महिलाएँ, छोटे बच्चे, बुज़ुर्ग और पहले से किसी रोग की दवा ले रहे लोग डॉक्टर से पूछे बिना न कोई नई दवा शुरू करें, न चल रही दवा बंद करें।</li>
+        <li data-i18n="term6">ख़तरे के संकेत या आपात स्थिति में आप तुरंत डॉक्टर या अस्पताल जाएँगे, या 112 / 108 पर कॉल करेंगे।</li>
+        <li data-i18n="term7">आपकी कोई भी जानकारी कहीं भेजी या सेव नहीं की जाती।</li>
+      </ol>
+      <label class="terms-agree">
+        <input type="checkbox" id="terms-check" required>
+        <span data-i18n="termsAgree">मैंने ऊपर लिखी सभी शर्तें पढ़ ली हैं और मुझे ये सभी स्वीकार हैं।</span>
+      </label>
+      <button type="submit" id="terms-submit" disabled data-i18n="termsSubmit">✔ सबमिट करें और सॉफ़्टवेयर खोलें</button>
+    </form>
+  </section>
 
   <main>
     <div class="notice">
@@ -577,6 +618,17 @@ function el(tag, attrs, text) {
 // ---------------- भाषा: हिंदी / English ----------------
 const STRINGS = {
   hi: {
+    termsHead: '📜 उपयोग की शर्तें',
+    termsIntro: 'यह सॉफ़्टवेयर खोलने से पहले कृपया नीचे लिखी सभी शर्तें ध्यान से पढ़ें:',
+    term1: 'यह सॉफ़्टवेयर केवल पढ़ने और जानकारी के लिए है। यह किसी डॉक्टर की जगह नहीं ले सकता।',
+    term2: 'किसी भी दवाई का प्रयोग करने से पहले आप किसी योग्य होम्योपैथिक डॉक्टर से परामर्श ज़रूर लेंगे।',
+    term3: 'यहाँ दिखाई गई दवाइयाँ, पोटेंसी और रोगों की जानकारी केवल समझने के लिए है। इससे रोग का निदान (डायग्नोसिस) या इलाज तय नहीं होता।',
+    term4: 'डॉक्टर की सलाह के बिना दवा लेने से कोई भी नुकसान होने पर उसकी पूरी ज़िम्मेदारी आपकी स्वयं की होगी। सॉफ़्टवेयर बनाने वाले इसके लिए ज़िम्मेदार नहीं होंगे।',
+    term5: 'गर्भवती महिलाएँ, छोटे बच्चे, बुज़ुर्ग और पहले से किसी रोग की दवा ले रहे लोग डॉक्टर से पूछे बिना न कोई नई दवा शुरू करें, न चल रही दवा बंद करें।',
+    term6: 'ख़तरे के संकेत या आपात स्थिति में आप तुरंत डॉक्टर या अस्पताल जाएँगे, या 112 / 108 पर कॉल करेंगे।',
+    term7: 'आपकी कोई भी जानकारी कहीं भेजी या सेव नहीं की जाती।',
+    termsAgree: 'मैंने ऊपर लिखी सभी शर्तें पढ़ ली हैं और मुझे ये सभी स्वीकार हैं।',
+    termsSubmit: '✔ सबमिट करें और सॉफ़्टवेयर खोलें',
     pageTitle: 'होम्योपैथी लक्षण जाँच',
     appTitle: '🌿 होम्योपैथी लक्षण जाँच',
     otherLang: 'English',
@@ -728,6 +780,17 @@ const STRINGS = {
     bioNotice: 'यह जानकारी समझने के लिए है। बायोकेमिक दवा भी किसी योग्य डॉक्टर की सलाह से ही लें। तकलीफ़ 2-3 दिन में कम न हो या बढ़े तो डॉक्टर को दिखाएँ।'
   },
   en: {
+    termsHead: '📜 Terms of use',
+    termsIntro: 'Before opening this software, please read all the terms below carefully:',
+    term1: 'This software is for reading and information only. It cannot take the place of a doctor.',
+    term2: 'Before using any medicine, you will consult a qualified homeopathic doctor.',
+    term3: 'The remedies, potencies and disease information shown here are only for understanding. They do not diagnose a disease or decide its treatment.',
+    term4: 'If any harm results from taking medicine without a doctor’s advice, you alone are fully responsible. The makers of this software are not responsible for it.',
+    term5: 'Pregnant women, young children, elderly people and anyone already taking medicine for an illness must not start a new medicine or stop a current one without asking a doctor.',
+    term6: 'In case of danger signs or an emergency, you will go to a doctor or hospital at once, or call 112 / 108.',
+    term7: 'None of your information is sent or saved anywhere.',
+    termsAgree: 'I have read all the terms above and I accept all of them.',
+    termsSubmit: '✔ Submit and open the software',
     pageTitle: 'Homeopathy Symptom Checker',
     appTitle: '🌿 Homeopathy Symptom Checker',
     otherLang: 'हिंदी',
@@ -2163,6 +2226,28 @@ document.getElementById('lang-btn').addEventListener('click', () => {
   }
   if (currentView === 'refs') renderRefs();
 });
+
+// ---------------- शर्तें: स्वीकार करने पर ही सॉफ़्टवेयर खुलता है ----------------
+// हर बार लिंक नए सिरे से खोलने पर शर्तें दिखेंगी; उसी टैब में पेज रीफ़्रेश करने पर दोबारा नहीं
+const TERMS_KEY = 'homeopathy-terms-ok';
+(function setupTerms() {
+  let ok = false;
+  try { ok = sessionStorage.getItem(TERMS_KEY) === '1'; } catch { /* ठीक है */ }
+  if (ok) { document.body.classList.remove('gated'); return; }
+  document.body.classList.add('gated');
+  const check = document.getElementById('terms-check');
+  const btn = document.getElementById('terms-submit');
+  check.checked = false;
+  btn.disabled = true;
+  check.addEventListener('change', () => { btn.disabled = !check.checked; });
+  document.getElementById('terms-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!check.checked) return;
+    try { sessionStorage.setItem(TERMS_KEY, '1'); } catch { /* ठीक है */ }
+    document.body.classList.remove('gated');
+    window.scrollTo(0, 0);
+  });
+})();
 
 applyStaticText();
 loadQuestions();
