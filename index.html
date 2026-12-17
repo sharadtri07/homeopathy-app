@@ -2048,10 +2048,6 @@ const REFS = {
     'इस सॉफ़्टवेयर की दवाइयों, लक्षणों और बीमारियों की जानकारी नीचे दी गई प्रसिद्ध होम्योपैथिक किताबों और स्वास्थ्य संस्थाओं की जानकारी पर आधारित है। हम इन सभी लेखकों और संस्थाओं के आभारी हैं।',
     'The information on remedies, symptoms and diseases in this software is based on the well-known homeopathic books and health organisations listed below. We are grateful to all these authors and organisations.'
   ],
-  howMade: [
-    'यह कैसे बना: यह जानकारी किसी एक किताब से शब्दशः नक़ल नहीं की गई है। इन किताबों में दी गई और होम्योपैथी में आम तौर पर मानी जाने वाली जानकारी को AI (आर्टिफ़िशियल इंटेलिजेंस) ने सरल हिंदी और अंग्रेज़ी में लिखा है। इसे इन किताबों के पन्नों से एक-एक करके मिलाया नहीं गया है, इसलिए किसी दवा का इस्तेमाल करने से पहले मूल किताब और योग्य डॉक्टर से पुष्टि ज़रूर करें।',
-    'How it was made: this information was not copied word for word from any one book. AI (Artificial Intelligence) wrote, in simple Hindi and English, the information found in these books and generally accepted in homeopathy. It has not been checked page by page against these books, so always confirm with the original book and a qualified doctor before using any remedy.'
-  ],
   sections: [
     {
       head: ['🌱 होम्योपैथी के मूल सिद्धांत', '🌱 Principles of homeopathy'],
@@ -2147,7 +2143,7 @@ const REFS = {
 function renderRefs() {
   const i = lang === 'en' ? 1 : 0;
   const box = document.getElementById('refs-body');
-  const parts = [el('h2', null, REFS.title[i]), el('p', null, REFS.intro[i]), el('p', { class: 'notice small-text' }, REFS.howMade[i])];
+  const parts = [el('h2', null, REFS.title[i]), el('p', null, REFS.intro[i])];
   for (const sec of REFS.sections) {
     parts.push(el('h3', null, sec.head[i]));
     const ol = el('ol', { class: 'ref-list' });
