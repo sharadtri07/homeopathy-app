@@ -2048,8 +2048,8 @@ const REFS = {
     'The information on remedies, symptoms and diseases in this software is based on the well-known homeopathic books and health organisations listed below. We are grateful to all these authors and organisations.'
   ],
   howMade: [
-    'यह कैसे बना: यह जानकारी किसी एक किताब से शब्दशः नक़ल नहीं की गई है। इन किताबों में दी गई और होम्योपैथी में आम तौर पर मानी जाने वाली जानकारी को Claude (Anthropic की AI) ने सरल हिंदी और अंग्रेज़ी में लिखा है। इसे इन किताबों के पन्नों से एक-एक करके मिलाया नहीं गया है, इसलिए किसी दवा का इस्तेमाल करने से पहले मूल किताब और योग्य डॉक्टर से पुष्टि ज़रूर करें।',
-    'How it was made: this information was not copied word for word from any one book. Claude (Anthropic’s AI) wrote, in simple Hindi and English, the information found in these books and generally accepted in homeopathy. It has not been checked page by page against these books, so always confirm with the original book and a qualified doctor before using any remedy.'
+    'यह कैसे बना: यह जानकारी किसी एक किताब से शब्दशः नक़ल नहीं की गई है। इन किताबों में दी गई और होम्योपैथी में आम तौर पर मानी जाने वाली जानकारी को AI (आर्टिफ़िशियल इंटेलिजेंस) ने सरल हिंदी और अंग्रेज़ी में लिखा है। इसे इन किताबों के पन्नों से एक-एक करके मिलाया नहीं गया है, इसलिए किसी दवा का इस्तेमाल करने से पहले मूल किताब और योग्य डॉक्टर से पुष्टि ज़रूर करें।',
+    'How it was made: this information was not copied word for word from any one book. AI (Artificial Intelligence) wrote, in simple Hindi and English, the information found in these books and generally accepted in homeopathy. It has not been checked page by page against these books, so always confirm with the original book and a qualified doctor before using any remedy.'
   ],
   sections: [
     {
@@ -2128,7 +2128,7 @@ const REFS = {
         ['डॉ. शरद कुमार त्रिपाठी', 'Dr. Sharad Kumar Tripathi', 'विचार और निर्देशन', 'idea and direction',
           'सॉफ़्टवेयर का विचार, कौन-से हिस्से हों, क्या दिखे, और जाँच।',
           'The idea of the software, which parts it has, what it shows, and testing.'],
-        ['Claude (Anthropic)', 'AI सहायक', 'claude.ai', 'claude.ai',
+        [['AI (आर्टिफ़िशियल इंटेलिजेंस)', 'AI (Artificial Intelligence)'], ['AI सहायक', 'AI assistant'], '', '',
           'सॉफ़्टवेयर का कोड लिखना, और ऊपर के स्रोतों पर आधारित जानकारी को हिंदी व अंग्रेज़ी में लिखना।',
           'Writing the software code, and writing the information based on the sources above in Hindi and English.'],
         ['Node.js, Express, Helmet, express-rate-limit', 'ओपन-सोर्स सॉफ़्टवेयर (MIT लाइसेंस)', 'nodejs.org · expressjs.com', 'nodejs.org · expressjs.com',
@@ -2153,7 +2153,11 @@ function renderRefs() {
     for (const [who, work, yHi, yEn, nHi, nEn] of sec.items) {
       const li = el('li');
       const line = el('p', { class: 'ref-line' });
-      line.append(el('strong', null, who), ' — ', el('cite', null, work), ' ', el('span', { class: 'muted' }, `(${i ? yEn : yHi})`));
+      // नाम या काम [हिंदी, English] के रूप में भी हो सकता है; साल/वेबसाइट ख़ाली हो तो कोष्ठक नहीं
+      const pick = (v) => (Array.isArray(v) ? v[i] : v);
+      line.append(el('strong', null, pick(who)), ' — ', el('cite', null, pick(work)));
+      const year = i ? yEn : yHi;
+      if (year) line.append(' ', el('span', { class: 'muted' }, `(${year})`));
       li.append(line, el('p', { class: 'ref-note' }, i ? nEn : nHi));
       ol.append(li);
     }
